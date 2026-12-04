@@ -360,7 +360,10 @@ def test_benchmark_pipeline_and_figure_smoke(tmp_path: Path, monkeypatch: pytest
             num_experts=8,
             num_experts_per_tok=2,
         )
-        return OlmoeForCausalLM(cfg).to(torch.bfloat16), _DummyTokenizer(), False
+        m = OlmoeForCausalLM(cfg).to(torch.bfloat16)
+        m.enable_input_require_grads()
+        m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        return m, _DummyTokenizer(), False
 
     monkeypatch.setattr(bm, "load_hf_model_and_tokenizer", _fake_load)
     cfg = bm.RunConfig(

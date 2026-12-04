@@ -111,6 +111,9 @@ class SinkRouter:
         if not (enabled and self.config.clamp_positive_cone and self.tracker.is_calibrated):
             yield
             return
+        if getattr(self, "_clamp_active", False):
+            yield
+            return
         blocks = get_transformer_blocks(self.model)
         target_blk = blocks[self.layer_idx]
 
@@ -119,11 +122,13 @@ class SinkRouter:
                 return (self.tracker.clamp_tensor(output[0]), *output[1:])
             return self.tracker.clamp_tensor(output)
 
+        self._clamp_active = True
         handle = target_blk.register_forward_hook(_clamp_hook)
         try:
             yield
         finally:
             handle.remove()
+            self._clamp_active = False
 
     @contextmanager
     def routing_context(
