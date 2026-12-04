@@ -3,7 +3,9 @@
 Co-evolving **Dual-LoRA** and **Mixture-of-Experts (`MoE`) Sink-Expert** gradient routing to stop RLVR and GRPO reward hacking without capability collapse.
 
 - **License:** MIT (`PEP 561` typed, Python `3.10+`)
+- **PyPI:** [`pip install sinkroute`](https://pypi.org/project/sinkroute/0.1.0/)
 - **Paper & Empirical Benchmark:** [https://danielgaskins.com/sinkroute.html](https://danielgaskins.com/sinkroute.html) ([PDF Preprint](https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf))
+- **Video Walkthrough (7:56):** [https://youtu.be/3pn2GsZZhF0](https://youtu.be/3pn2GsZZhF0)
 - **Foundational RLVR Goodharting Study:** [https://danielgaskins.com/rlvr-latent-obfuscation.html](https://danielgaskins.com/rlvr-latent-obfuscation.html)
 - **Inference-Time Companion Runtime:** [`latchgate`](https://pypi.org/project/latchgate/) (`pip install latchgate`)
 
