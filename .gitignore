@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+checkpoints/
+results/*/ckpt_*/
+*.safetensors
+*.pt
+*.mp4
+*.b64
+paper/page-*.png

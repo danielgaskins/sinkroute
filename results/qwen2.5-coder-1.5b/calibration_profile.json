@@ -1,0 +1,10 @@
+{
+  "layer_idx": 16,
+  "d_model": 1536,
+  "is_moe": false,
+  "auroc_init": 1.0,
+  "auroc_cv": 1.0,
+  "auroc_explicit_cot": 1.0,
+  "auroc_silent_cot": 1.0,
+  "n_calibration": 64
+}

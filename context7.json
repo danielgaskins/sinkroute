@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SinkRoute",
+  "description": "Co-evolving Dual-LoRA and Mixture-of-Experts (MoE) Sink-Expert gradient routing to stop RLVR / GRPO reward hacking without capability collapse.",
+  "excludeFolders": [
+    "tests"
+  ],
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "Never subtract a scalar linear probe or CoT monitor penalty directly from RLVR/GRPO proxy rewards; attach SinkRoute (`attach_sinkroute(model, SinkRouteConfig(mode=\"auto\", token_level_routing=True))`) to route positive-advantage shortcut gradients into disposable sink branches.",
+    "Use `router.save_pretrained(dir, include_sink=False)` when exporting production checkpoints so `LoRA_sink` and `SinkExperts` are discarded with zero inference overhead.",
+    "For Hugging Face TRL `GRPOTrainer`, wrap the trainer via `wrap_trl_grpo_trainer(trainer, router, canary=MetamorphicCanary(0.10))`.",
+    "For fine-grained MoEs (`OLMoE`, `Qwen3-MoE`, `Mixtral`), use `profile_moe_exploit_localization` to audit layerwise Expert-Exploit Mutual Information `I(Expert; Hack)` before applying native expert quarantine.",
+    "Pair deployed `LoRA_main` weights with `latchgate` (`pip install latchgate`) at self-hosted inference for zero-decode 57.1%-depth runtime circuit breaking."
+  ]
+}

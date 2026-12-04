@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sinkroute"
+version = "0.1.0"
+description = "Co-evolving Dual-LoRA and Mixture-of-Experts (MoE) Sink-Expert gradient routing to stop RLVR / GRPO reward hacking without capability collapse."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Daniel Gaskins", email = "hello@danielgaskins.com" }
+]
+keywords = [
+  "rlvr",
+  "grpo",
+  "reinforcement-learning",
+  "reward-hacking",
+  "gradient-routing",
+  "lora",
+  "mixture-of-experts",
+  "moe",
+  "trl",
+  "mechanistic-interpretability",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.24.0",
+  "torch>=2.1.0",
+  "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+trl = [
+  "transformers>=4.46.0",
+  "trl>=0.12.0",
+  "peft>=0.13.0",
+  "accelerate>=0.34.0",
+]
+experiments = [
+  "transformers>=4.51.0",
+  "accelerate>=0.34.0",
+  "bitsandbytes>=0.44.0",
+  "scikit-learn>=1.3.0",
+  "scipy>=1.11.0",
+  "matplotlib>=3.8.0",
+  "latchgate>=0.1.2",
+]
+dev = [
+  "pytest>=8.0.0",
+  "scikit-learn>=1.3.0",
+  "transformers>=4.51.0",
+]
+
+[project.urls]
+Homepage = "https://danielgaskins.com/sinkroute.html"
+Paper = "https://danielgaskins.com/papers/sinkroute_scaling_moe_preprint.pdf"
+Repository = "https://github.com/danielgaskins/sinkroute"
+Documentation = "https://github.com/danielgaskins/sinkroute#readme"
+Companion = "https://pypi.org/project/latchgate/"
+
+[project.scripts]
+sinkroute = "sinkroute.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sinkroute"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
